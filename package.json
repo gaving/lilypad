@@ -15,7 +15,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "turbo": "^2.11.13"
+    "turbo": "^2.11.14"
   },
   "packageManager": "pnpm@10.0.0",
   "engines": {
