@@ -1,5 +1,8 @@
 # Dependabot version updates configuration for Lilypad
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# Monthly, with every update in an ecosystem batched into a single PR to keep
+# notification noise down.
 
 version: 2
 updates:
@@ -7,52 +10,25 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
-    open-pull-requests-limit: 10
+      interval: "monthly"
+    open-pull-requests-limit: 5
     labels:
       - "dependencies"
       - "npm"
     commit-message:
       prefix: ":arrow_up:"
       include: "scope"
-    reviewers:
-      - "gaving"
-    assignees:
-      - "gaving"
     versioning-strategy: "auto"
-    # Groups for batching related updates
     groups:
-      # React ecosystem updates
-      react:
+      npm:
         patterns:
-          - "react"
-          - "react-dom"
-          - "@types/react*"
-      # Blueprint.js UI library
-      blueprint:
-        patterns:
-          - "@blueprintjs/*"
-      # Development tools
-      dev-dependencies:
-        patterns:
-          - "turbo"
-          - "typescript"
-          - "@biomejs/biome"
-          - "@types/*"
-      # Testing
-      testing:
-        patterns:
-          - "@playwright/test"
+          - "*"
 
   # Docker base images
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
+      interval: "monthly"
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
@@ -60,18 +36,16 @@ updates:
     commit-message:
       prefix: ":whale:"
       include: "scope"
-    reviewers:
-      - "gaving"
-    assignees:
-      - "gaving"
+    groups:
+      docker:
+        patterns:
+          - "*"
 
-  # GitHub Actions (if you add workflows later)
+  # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
+      interval: "monthly"
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
@@ -79,7 +53,7 @@ updates:
     commit-message:
       prefix: ":construction_worker:"
       include: "scope"
-    reviewers:
-      - "gaving"
-    assignees:
-      - "gaving"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
